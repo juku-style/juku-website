@@ -3297,10 +3297,15 @@
       return;
     }
 
-    fetch(EYES_GAS_URL + '?action=list')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
+    fetch(EYES_GAS_URL + '?action=list', { redirect: 'follow' })
+      .then(function(res) { return res.text(); })
+      .then(function(text) {
         if (loading) loading.style.display = 'none';
+        var data;
+        try { data = JSON.parse(text); } catch(e) {
+          if (empty) { empty.textContent = '読み込みに失敗しました。'; empty.style.display = 'block'; }
+          return;
+        }
         if (!data.posts || data.posts.length === 0) {
           if (empty) empty.style.display = 'block';
           return;
